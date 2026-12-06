@@ -593,9 +593,19 @@
     });
 
     // ==================== NHẠC NỀN BẬT / TẮT (FLOATING BUTTON GÓC TRÁI) ====================
+    // Danh sách đường dẫn file .mp3 ưu tiên kiểm tra theo thứ tự
+    const BGM_MP3_CANDIDATES = [
+      './bgm.mp3',
+      './music/bgm.mp3',
+      './audio/bgm.mp3'
+    ];
+
     let audioCtx = null;
     let masterGain = null;
+    let mp3Audio = null;
+    let resolvedMp3Url = undefined; // undefined: chưa kiểm tra, null: không tìm thấy mp3
     let isPlaying = false;
+    let userMuted = false;
     let melodyTimer = null;
     let noteIndex = 0;
 
@@ -610,6 +620,34 @@
     const iconBgmOff = document.getElementById('iconBgmOff');
     const iconBgmOn = document.getElementById('iconBgmOn');
     const bgmBtnLabel = document.getElementById('bgmBtnLabel');
+
+    function updateBgmUi(playing) {
+      isPlaying = playing;
+      if (playing) {
+        iconBgmOff.classList.add('hidden');
+        iconBgmOn.classList.remove('hidden');
+        bgmBtnLabel.textContent = 'BGM: On';
+        bgmFloatingBtn.classList.add('bg-berry-200');
+      } else {
+        iconBgmOff.classList.remove('hidden');
+        iconBgmOn.classList.add('hidden');
+        bgmBtnLabel.textContent = 'BGM: Off';
+        bgmFloatingBtn.classList.remove('bg-berry-200');
+      }
+    }
+
+    // Kiểm tra file .mp3 có tồn tại hay không
+    async function findAvailableMp3() {
+      for (const url of BGM_MP3_CANDIDATES) {
+        try {
+          const res = await fetch(url, { method: 'HEAD' });
+          if (res.ok) return url;
+        } catch (_) {
+          // Bỏ qua nếu không truy cập được và thử đường dẫn tiếp theo
+        }
+      }
+      return null;
+    }
 
     function playMusicBoxNote(freq, dur) {
       if (!audioCtx || !isPlaying) return;
@@ -638,8 +676,35 @@
       melodyTimer = setTimeout(scheduleNextNote, durMs);
     }
 
-    function toggleBgm() {
-      if (!isPlaying) {
+    async function startBgm(fromUserGesture = false) {
+      if (userMuted && !fromUserGesture) return false;
+      userMuted = false;
+
+      if (resolvedMp3Url === undefined) {
+        resolvedMp3Url = await findAvailableMp3();
+      }
+
+      // Ưu tiên phát file .mp3 nếu tìm thấy
+      if (resolvedMp3Url) {
+        if (!mp3Audio) {
+          mp3Audio = new Audio(resolvedMp3Url);
+          mp3Audio.loop = true;
+          mp3Audio.volume = 0.65;
+        }
+        try {
+          await mp3Audio.play();
+          clearTimeout(melodyTimer);
+          updateBgmUi(true);
+          return true;
+        } catch (_) {
+          // Trình duyệt chặn autoplay khi chưa có tương tác người dùng
+          updateBgmUi(false);
+          return false;
+        }
+      }
+
+      // Fallback sang giai điệu hộp nhạc nếu không tìm thấy file .mp3
+      try {
         if (!audioCtx) {
           const AudioContext = window.AudioContext || window.webkitAudioContext;
           audioCtx = new AudioContext();
@@ -648,25 +713,52 @@
           masterGain.connect(audioCtx.destination);
         }
         if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
+          await audioCtx.resume();
         }
-        isPlaying = true;
-        iconBgmOff.classList.add('hidden');
-        iconBgmOn.classList.remove('hidden');
-        bgmBtnLabel.textContent = 'BGM: On';
-        bgmFloatingBtn.classList.add('bg-berry-200');
-        scheduleNextNote();
-      } else {
-        isPlaying = false;
+        if (audioCtx.state !== 'running') {
+          updateBgmUi(false);
+          return false;
+        }
         clearTimeout(melodyTimer);
-        iconBgmOff.classList.remove('hidden');
-        iconBgmOn.classList.add('hidden');
-        bgmBtnLabel.textContent = 'BGM: Off';
-        bgmFloatingBtn.classList.remove('bg-berry-200');
+        updateBgmUi(true);
+        scheduleNextNote();
+        return true;
+      } catch (_) {
+        updateBgmUi(false);
+        return false;
       }
     }
 
-    bgmFloatingBtn.addEventListener('click', toggleBgm);
+    function stopBgm(byUser = false) {
+      if (byUser) userMuted = true;
+      if (mp3Audio) {
+        mp3Audio.pause();
+      }
+      clearTimeout(melodyTimer);
+      updateBgmUi(false);
+    }
+
+    bgmFloatingBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      if (isPlaying) {
+        stopBgm(true);
+      } else {
+        await startBgm(true);
+      }
+    });
+
+    // Tự động kích hoạt BGM ở cú chạm/click đầu tiên nếu trình duyệt chặn autoplay lúc tải trang
+    const unlockAudioOnFirstInteraction = async () => {
+      if (!isPlaying && !userMuted) {
+        const started = await startBgm(true);
+        if (started) {
+          window.removeEventListener('pointerdown', unlockAudioOnFirstInteraction);
+          window.removeEventListener('keydown', unlockAudioOnFirstInteraction);
+        }
+      }
+    };
+    window.addEventListener('pointerdown', unlockAudioOnFirstInteraction, { passive: true });
+    window.addEventListener('keydown', unlockAudioOnFirstInteraction, { passive: true });
 
     // Thông báo nhỏ (Toast)
     function showToast(msg) {
@@ -690,6 +782,8 @@
     window.addEventListener('DOMContentLoaded', () => {
       shuffleCardsAndIcons();
       renderCards();
+      // Mặc định bật BGM ngay khi vào trang
+      startBgm(false);
     });
   </script>
 </body>
