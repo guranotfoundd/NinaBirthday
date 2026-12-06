@@ -15,6 +15,7 @@ window.SUBMISSIONS = [
 ];
 window.ICONS = [
   "icons/CattoDeadline.png",
+  "icons/NinBulgingEyes.png",
   "icons/NinaBan.png",
   "icons/NinaBanTumLum.png",
   "icons/NinaCamera.png",
@@ -52,22 +53,21 @@ window.ICONS = [
   "icons/NinaPoint.png",
   "icons/NinaPout.png",
   "icons/NinaPray.png",
-  "icons/NinaScare.png",
   "icons/NinaSEGG.png",
+  "icons/NinaScare.png",
   "icons/NinaShy.png",
   "icons/NinaSimp.png",
   "icons/NinaSkillIssue.png",
   "icons/NinaSleep.png",
   "icons/NinaSmug.png",
   "icons/NinaSneaky.png",
-  "icons/NinaStare.png",
   "icons/NinaStarEyes.png",
+  "icons/NinaStare.png",
   "icons/NinaSunglasses.png",
   "icons/NinaTea.png",
   "icons/NinaUnoReverse.png",
   "icons/NinaUrgh.png",
-  "icons/NinaWoah.png",
   "icons/NinaWTH.png",
-  "icons/NinaYawn.png",
-  "icons/NinBulgingEyes.png"
+  "icons/NinaWoah.png",
+  "icons/NinaYawn.png"
 ];
