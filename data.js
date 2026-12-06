@@ -1,0 +1,1 @@
+window.SUBMISSIONS_DATA = [];
