@@ -6,6 +6,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 IMAGES_DIR = BASE_DIR / "images"
 MESSAGES_DIR = BASE_DIR / "messages"
+ICONS_DIR = BASE_DIR / "icons"
 OUTPUT_FILE = BASE_DIR / "data.js"
 
 # Hỗ trợ toàn bộ định dạng ảnh phổ biến trên trình duyệt
@@ -13,10 +14,6 @@ IMAGE_EXTENSIONS = {
     ".png", ".jpg", ".jpeg", ".webp", ".gif",
     ".bmp", ".svg", ".avif", ".ico", ".jfif"
 }
-
-# Bộ icon ngẫu nhiên nhẹ nhàng cho thẻ tác giả
-ART_AVATARS = ["🎨", "🖌️", "🌸", "🎀", "🍓", "✨"]
-MSG_AVATARS = ["💌", "🍰", "🧸", "🌷", "🧁", "🍑"]
 
 
 def extract_author_name(filename_stem: str) -> str:
@@ -34,14 +31,24 @@ def extract_author_name(filename_stem: str) -> str:
 
 
 def scan_folders():
-    # Tự tạo sẵn 2 thư mục nếu chưa tồn tại
+    # Tự tạo sẵn 3 thư mục nếu chưa tồn tại
     IMAGES_DIR.mkdir(exist_ok=True)
     MESSAGES_DIR.mkdir(exist_ok=True)
+    ICONS_DIR.mkdir(exist_ok=True)
 
     submissions = []
+    icons = []
     item_id = 1
 
-    # 1. Quét toàn bộ ảnh trong thư mục images/
+    # 1. Quét toàn bộ icon chuẩn bị sẵn trong thư mục icons/
+    for file_path in sorted(ICONS_DIR.iterdir()):
+        if not file_path.is_file():
+            continue
+        if file_path.suffix.lower() not in IMAGE_EXTENSIONS:
+            continue
+        icons.append(f"icons/{file_path.name}")
+
+    # 2. Quét toàn bộ ảnh trong thư mục images/
     for file_path in sorted(IMAGES_DIR.iterdir()):
         if not file_path.is_file():
             continue
@@ -49,19 +56,17 @@ def scan_folders():
             continue
 
         author_name = extract_author_name(file_path.stem)
-        # Dùng đường dẫn tương đối chuẩn web (dấu /)
         rel_image_path = f"images/{file_path.name}"
 
         submissions.append({
             "id": item_id,
             "name": author_name,
-            "avatar": ART_AVATARS[(item_id - 1) % len(ART_AVATARS)],
             "image": rel_image_path,
             "message": ""
         })
         item_id += 1
 
-    # 2. Quét toàn bộ file .txt trong thư mục messages/
+    # 3. Quét toàn bộ file .txt trong thư mục messages/
     for file_path in sorted(MESSAGES_DIR.iterdir()):
         if not file_path.is_file():
             continue
@@ -72,7 +77,6 @@ def scan_folders():
         try:
             content = file_path.read_text(encoding="utf-8").strip()
         except UnicodeDecodeError:
-            # Fallback nếu file txt lưu dạng utf-16 hoặc latin-1
             content = file_path.read_text(encoding="utf-8", errors="replace").strip()
 
         if not content:
@@ -81,7 +85,6 @@ def scan_folders():
         submissions.append({
             "id": item_id,
             "name": author_name,
-            "avatar": MSG_AVATARS[(item_id - 1) % len(MSG_AVATARS)],
             "image": None,
             "message": content
         })
@@ -90,13 +93,15 @@ def scan_folders():
     # Xuất ra file data.js để index.html đọc trực tiếp
     js_content = (
         "// File tự động sinh bởi build_data.py - Không cần sửa tay nếu dùng script\n"
-        f"window.SUBMISSIONS_DATA = {json.dumps(submissions, ensure_ascii=False, indent=2)};\n"
+        f"window.SUBMISSIONS = {json.dumps(submissions, ensure_ascii=False, indent=2)};\n"
+        f"window.ICONS = {json.dumps(icons, ensure_ascii=False, indent=2)};\n"
     )
     OUTPUT_FILE.write_text(js_content, encoding="utf-8")
 
-    print(f"✅ Đã quét xong! Tổng cộng: {len(submissions)} bài gửi.")
+    print(f"✅ Đã quét xong! Tổng cộng: {len(submissions)} bài gửi & {len(icons)} icon.")
     print(f"   - Thư mục ảnh: {IMAGES_DIR}")
     print(f"   - Thư mục lời chúc: {MESSAGES_DIR}")
+    print(f"   - Thư mục icon: {ICONS_DIR}")
     print(f"   - Đã xuất dữ liệu ra: {OUTPUT_FILE}")
 
 
