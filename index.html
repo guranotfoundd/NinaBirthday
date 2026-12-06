@@ -210,6 +210,12 @@
   </footer>
 
   <!-- ==================== FLOATING BGM TOGGLE BUTTON (GÓC DƯỚI BÊN TRÁI) ==================== -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="bgm.mp3" type="audio/mpeg" />
+    <source src="music/bgm.mp3" type="audio/mpeg" />
+    <source src="audio/bgm.mp3" type="audio/mpeg" />
+  </audio>
+
   <button
     id="bgmFloatingBtn"
     title="Bật / Tắt nhạc nền"
@@ -592,18 +598,13 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // ==================== NHẠC NỀN BẬT / TẮT (FLOATING BUTTON GÓC TRÁI) ====================
-    // Danh sách đường dẫn file .mp3 ưu tiên kiểm tra theo thứ tự
-    const BGM_MP3_CANDIDATES = [
-      './bgm.mp3',
-      './music/bgm.mp3',
-      './audio/bgm.mp3'
-    ];
+    // ==================== NHẠC NỀN BẬT / TẮT (THẺ <audio id="bg-music">) ====================
+    const bgMusic = document.getElementById('bg-music');
+    bgMusic.volume = 0.65;
 
     let audioCtx = null;
     let masterGain = null;
-    let mp3Audio = null;
-    let resolvedMp3Url = undefined; // undefined: chưa kiểm tra, null: không tìm thấy mp3
+    let hasMp3Source = true;
     let isPlaying = false;
     let userMuted = false;
     let melodyTimer = null;
@@ -636,17 +637,12 @@
       }
     }
 
-    // Kiểm tra file .mp3 có tồn tại hay không
-    async function findAvailableMp3() {
-      for (const url of BGM_MP3_CANDIDATES) {
-        try {
-          const res = await fetch(url, { method: 'HEAD' });
-          if (res.ok) return url;
-        } catch (_) {
-          // Bỏ qua nếu không truy cập được và thử đường dẫn tiếp theo
-        }
-      }
-      return null;
+    // Nếu cả 3 đường dẫn <source> trong #bg-music đều không tìm thấy file .mp3
+    const audioSources = bgMusic.querySelectorAll('source');
+    if (audioSources.length > 0) {
+      audioSources[audioSources.length - 1].addEventListener('error', () => {
+        hasMp3Source = false;
+      });
     }
 
     function playMusicBoxNote(freq, dur) {
@@ -680,30 +676,26 @@
       if (userMuted && !fromUserGesture) return false;
       userMuted = false;
 
-      if (resolvedMp3Url === undefined) {
-        resolvedMp3Url = await findAvailableMp3();
-      }
-
-      // Ưu tiên phát file .mp3 nếu tìm thấy
-      if (resolvedMp3Url) {
-        if (!mp3Audio) {
-          mp3Audio = new Audio(resolvedMp3Url);
-          mp3Audio.loop = true;
-          mp3Audio.volume = 0.65;
-        }
+      // 1. Ưu tiên phát thẻ <audio id="bg-music"> nếu có file .mp3 hợp lệ
+      if (hasMp3Source && bgMusic.networkState !== HTMLMediaElement.NETWORK_NO_SOURCE) {
         try {
-          await mp3Audio.play();
+          await bgMusic.play();
           clearTimeout(melodyTimer);
           updateBgmUi(true);
           return true;
-        } catch (_) {
-          // Trình duyệt chặn autoplay khi chưa có tương tác người dùng
-          updateBgmUi(false);
-          return false;
+        } catch (err) {
+          // Nếu lỗi do thiếu file thực sự thì chuyển sang nhạc hộp nhạc dự phòng
+          if (bgMusic.error || bgMusic.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+            hasMp3Source = false;
+          } else {
+            // Bị trình duyệt chặn autoplay khi chưa tương tác
+            updateBgmUi(false);
+            return false;
+          }
         }
       }
 
-      // Fallback sang giai điệu hộp nhạc nếu không tìm thấy file .mp3
+      // 2. Fallback sang giai điệu hộp nhạc nếu không tìm thấy file .mp3
       try {
         if (!audioCtx) {
           const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -731,9 +723,7 @@
 
     function stopBgm(byUser = false) {
       if (byUser) userMuted = true;
-      if (mp3Audio) {
-        mp3Audio.pause();
-      }
+      bgMusic.pause();
       clearTimeout(melodyTimer);
       updateBgmUi(false);
     }
