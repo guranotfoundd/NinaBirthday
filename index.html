@@ -3,695 +3,694 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Artworks &amp; Messages</title>
+  <title>Artworks & Messages - Birthday Fan Project</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'Nunito', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FFFFFF',
+              100: '#FFF6F8',
+              200: '#FFEBEF',
+            },
+            berry: {
+              100: '#FFE4EC',
+              200: '#FFD6E2',
+              300: '#FFB5CA',
+              400: '#F48FB1',
+              500: '#E06388',
+              700: '#7B4B5E',
+              800: '#5A3544',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    :root {
-      --bg-cream: #FFF6F8;
-      --bg-cream-2: #FDEBF0;
-      --pink-card: #FFE4EC;
-      --pink-header: #FFD0DE;
-      --pink-accent: #FF8FB1;
-      --pink-deep: #E05A84;
-      --text-main: #5A3544;
-      --text-muted: #8C6273;
-      --border-soft: #F3B8CA;
-      --shadow-soft: 0 6px 18px rgba(224, 90, 132, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    /* Nền chấm bi kem hồng nhẹ nhàng */
     body {
-      min-height: 100vh;
-      background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-cream-2) 100%);
-      color: var(--text-main);
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.5;
-      padding-bottom: 96px;
+      background-color: #FFF6F8;
+      background-image: radial-gradient(#FFB5CA 0.8px, transparent 0.8px);
+      background-size: 24px 24px;
+      color: #5A3544;
+      scroll-behavior: smooth;
     }
 
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 28px 18px 20px;
+    /* Chữ tiêu đề viền nổi kiểu otako.fans */
+    .title-stroke {
+      color: #FFFFFF;
+      text-shadow:
+        -2px -2px 0 #E06388,
+         2px -2px 0 #E06388,
+        -2px  2px 0 #E06388,
+         2px  2px 0 #E06388,
+         0px  4px 12px rgba(224, 99, 136, 0.35);
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 26px;
+    /* Lưới Masonry 2 cột chuẩn responsive */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.5rem;
     }
-
-    h1 {
-      display: inline-block;
-      font-size: clamp(1.85rem, 4.5vw, 2.7rem);
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: var(--text-main);
-      background: var(--pink-header);
-      border: 2px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 10px 26px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 22px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 10px 14px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-cream);
-      border: 1.5px solid var(--border-soft);
-      color: var(--text-main);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .toggle-btn:hover {
-      border-color: var(--pink-deep);
-    }
-
-    .toggle-btn.active {
-      background: var(--pink-accent);
-      border-color: var(--pink-deep);
-      color: #fff;
-    }
-
-    .toggle-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--border-soft);
-    }
-
-    .toggle-btn.active .toggle-dot {
-      background: #fff;
-    }
-
-    .action-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-soft {
-      background: var(--pink-header);
-      border: 1.5px solid var(--border-soft);
-      color: var(--text-main);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .btn-soft:hover {
-      background: var(--pink-accent);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .grid {
-      column-count: 2;
-      column-gap: 18px;
-    }
-
-    @media (max-width: 720px) {
-      .grid {
-        column-count: 1;
+    @media (min-width: 768px) {
+      .masonry-grid {
+        column-count: 2;
       }
     }
 
-    .card {
+    .masonry-item {
       break-inside: avoid;
-      display: inline-block;
-      width: 100%;
-      margin-bottom: 18px;
-      background: var(--pink-card);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.15s ease;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.45s ease both;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      background: var(--pink-header);
-      border-bottom: 1.5px solid var(--border-soft);
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
     }
-
-    .avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: var(--bg-cream);
-      border: 1.5px solid var(--border-soft);
-      flex-shrink: 0;
+    ::-webkit-scrollbar-track {
+      background: #FFF6F8;
     }
-
-    .author-name {
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--text-main);
-      word-break: break-word;
-    }
-
-    .card-body {
-      padding: 14px;
-    }
-
-    .message-text {
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-size: 0.96rem;
-      color: var(--text-main);
-    }
-
-    .artwork-img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-soft);
-      background: var(--bg-cream);
-      cursor: zoom-in;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 56px 20px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1.5px dashed var(--border-soft);
-      border-radius: 16px;
-      color: var(--text-muted);
-    }
-
-    .empty-state p + p {
-      margin-top: 6px;
-      font-size: 0.9rem;
-    }
-
-    .bgm-btn {
-      position: fixed;
-      left: 20px;
-      bottom: 20px;
-      z-index: 40;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
+    ::-webkit-scrollbar-thumb {
+      background: #FFB5CA;
       border-radius: 999px;
-      border: 2px solid var(--border-soft);
-      background: var(--pink-header);
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 0.9rem;
-      box-shadow: var(--shadow-soft);
-      cursor: pointer;
     }
-
-    .bgm-btn.playing {
-      background: var(--pink-accent);
-      border-color: var(--pink-deep);
-      color: #fff;
-    }
-
-    .top-btn {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 40;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid var(--border-soft);
-      background: var(--pink-header);
-      color: var(--text-main);
-      font-size: 1.15rem;
-      font-weight: 800;
-      box-shadow: var(--shadow-soft);
-      cursor: pointer;
-    }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(45, 20, 30, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox-inner {
-      position: relative;
-      max-width: 92vw;
-      max-height: 90vh;
-      background: var(--bg-cream);
-      border: 2px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .lightbox-inner img {
-      max-width: 100%;
-      max-height: 78vh;
-      border-radius: 10px;
-      display: block;
-    }
-
-    .lightbox-caption {
-      margin-top: 8px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: -12px;
-      right: -12px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 2px solid var(--border-soft);
-      background: var(--pink-deep);
-      color: #fff;
-      font-weight: 800;
-      cursor: pointer;
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F48FB1;
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <h1>Artworks &amp; Messages</h1>
-    </header>
+<body class="min-h-screen flex flex-col selection:bg-berry-200 selection:text-berry-800">
 
-    <div class="toolbar">
-      <div class="filter-group">
-        <button id="btnOnlyImages" class="toggle-btn" type="button">
-          <span class="toggle-dot"></span>
-          <span>Only Images</span>
-        </button>
-        <button id="btnOnlyMessages" class="toggle-btn" type="button">
-          <span class="toggle-dot"></span>
-          <span>Only messages</span>
-        </button>
+  <!-- ==================== HEADER BANNER ==================== -->
+  <header class="w-full bg-gradient-to-b from-berry-200 via-berry-100 to-cream-100/95 border-b border-berry-300/75 pt-6 pb-6 px-4 shadow-xs">
+    <div class="max-w-5xl mx-auto">
+      <div class="relative flex items-center justify-center sm:justify-between gap-2">
+        <!-- Khoảng đệm cân bằng bên trái trên desktop -->
+        <div class="hidden sm:block w-28"></div>
+
+        <!-- Tiêu đề lớn ở giữa -->
+        <div class="text-center flex-1">
+          <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide title-stroke select-none">
+            Artworks &amp; Messages
+          </h1>
+          <p id="subCaption" class="text-center text-xs sm:text-sm font-bold text-berry-700/90 mt-2">
+            🎀 Happy Birthday! Fan Artworks &amp; Wishes Collection 🎀
+          </p>
+        </div>
+
+        <!-- Nút INFO bên phải -->
+        <div class="flex items-center justify-end shrink-0 sm:w-28">
+          <button
+            id="helpBtn"
+            class="px-3.5 py-2 rounded-full bg-cream-50 hover:bg-berry-200/80 border-2 border-berry-300 text-berry-800 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-xs transition active:scale-95"
+          >
+            <span class="w-4 h-4 rounded-full bg-berry-500 text-white text-[11px] flex items-center justify-center font-extrabold">?</span>
+            <span>INFO</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6">
+    <!-- Thanh công cụ: Bộ đếm bên trái | Only Images, Only messages & Shuffle bên phải -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-berry-200">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-berry-700/85">
+        <span id="counterLabel">Đang hiển thị 0 bài gửi</span>
+        <span>•</span>
+        <span>Thứ tự &amp; Icon ngẫu nhiên ✦</span>
       </div>
 
-      <div class="action-group">
-        <button id="btnShuffle" class="btn-soft" type="button">Shuffle</button>
+      <div class="flex flex-wrap items-center gap-4 sm:gap-5 shrink-0">
+        <!-- Toggle: Only Images -->
+        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+          <div class="relative">
+            <input type="checkbox" id="onlyImagesToggle" class="sr-only peer" />
+            <div class="w-11 h-6 bg-berry-200 border border-berry-300 rounded-full peer-checked:bg-berry-500 transition-colors"></div>
+            <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-cream-50 rounded-full shadow transition-transform peer-checked:translate-x-5"></div>
+          </div>
+          <span class="text-sm sm:text-base font-bold text-berry-700 group-hover:text-berry-800">
+            Only Images
+          </span>
+        </label>
+
+        <!-- Toggle: Only messages -->
+        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+          <div class="relative">
+            <input type="checkbox" id="onlyMessagesToggle" class="sr-only peer" />
+            <div class="w-11 h-6 bg-berry-200 border border-berry-300 rounded-full peer-checked:bg-berry-500 transition-colors"></div>
+            <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-cream-50 rounded-full shadow transition-transform peer-checked:translate-x-5"></div>
+          </div>
+          <span class="text-sm sm:text-base font-bold text-berry-700 group-hover:text-berry-800">
+            Only messages
+          </span>
+        </label>
+
+        <!-- Nút Shuffle đảo thứ tự bài gửi + chia lại bộ icon -->
+        <button
+          id="shuffleBtn"
+          title="Xáo trộn lại thứ tự bài gửi & bộ icon ngẫu nhiên"
+          class="px-3.5 py-1.5 rounded-full bg-cream-50 hover:bg-berry-200/80 border-2 border-berry-300 text-berry-800 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-xs transition active:scale-95"
+        >
+          <svg class="w-4 h-4 text-berry-500" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+          </svg>
+          <span>Shuffle</span>
+        </button>
       </div>
     </div>
 
-    <main id="feed" class="grid"></main>
-  </div>
+    <!-- Lưới Masonry 2 cột chứa cả Tranh vẽ & Lời chúc -->
+    <section id="cardsGrid" class="masonry-grid" aria-live="polite"></section>
 
-  <button id="btnBgm" class="bgm-btn" type="button" aria-pressed="false">
-    <span id="bgmIcon">♪</span>
-    <span id="bgmLabel">BGM: Off</span>
+    <!-- Trạng thái trống / không tìm thấy kết quả -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-cream-50 border-2 border-dashed border-berry-300 rounded-3xl">
+      <div class="text-4xl mb-2">🍰</div>
+      <p id="emptyTitle" class="font-display text-xl font-bold text-berry-800">Chưa có dữ liệu ảnh &amp; lời chúc!</p>
+      <p id="emptyDesc" class="text-sm text-berry-700/85 mt-1.5 max-w-lg mx-auto leading-relaxed">
+        Hãy đặt file vào 3 thư mục đồng cấp <code>images/</code>, <code>messages/</code> và <code>icons/</code> rồi chạy <code>python build_data.py</code> nhé.
+      </p>
+      <button
+        id="emptyResetBtn"
+        class="mt-4 px-5 py-2 rounded-full bg-berry-500 hover:bg-berry-700 text-white text-sm font-bold shadow-xs transition"
+      >
+        Đặt lại bộ lọc
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="w-full py-6 text-center text-xs sm:text-sm font-bold text-berry-700/80 border-t border-berry-200 bg-cream-50/75 mt-8">
+    Made with 🩷 &amp; 🍰 for Birthday Celebration • Auto-shuffled Gallery &amp; Icons
+  </footer>
+
+  <!-- ==================== FLOATING BGM TOGGLE BUTTON (GÓC DƯỚI BÊN TRÁI) ==================== -->
+  <button
+    id="bgmFloatingBtn"
+    title="Bật / Tắt nhạc nền"
+    aria-label="Bật hoặc tắt nhạc nền"
+    class="fixed bottom-5 left-5 z-30 h-12 px-4 rounded-full bg-cream-50 hover:bg-berry-100 border-2 border-berry-400 text-berry-800 shadow-lg flex items-center gap-2 transition active:scale-95"
+  >
+    <svg id="iconBgmOff" class="w-5 h-5 text-berry-500" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6m0-6l6 6" />
+    </svg>
+    <svg id="iconBgmOn" class="w-5 h-5 text-berry-500 hidden animate-pulse" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73" />
+    </svg>
+    <span id="bgmBtnLabel" class="text-xs sm:text-sm font-extrabold text-berry-800">BGM: Off</span>
   </button>
 
-  <button id="btnTop" class="top-btn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">
-    ↑
+  <!-- ==================== FLOATING SCROLL-TO-TOP BUTTON (GÓC DƯỚI BÊN PHẢI) ==================== -->
+  <button
+    id="scrollTopBtn"
+    title="Lên đầu trang"
+    aria-label="Cuộn lên đầu trang"
+    class="fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full bg-berry-200 hover:bg-berry-300 border-2 border-berry-400 text-berry-800 shadow-lg flex items-center justify-center transition-all duration-200 opacity-0 pointer-events-none translate-y-3 active:scale-90"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
   </button>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
-    <div class="lightbox-inner">
-      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Đóng">✕</button>
-      <img id="lightboxImg" src="" alt="" />
-      <div id="lightboxCaption" class="lightbox-caption"></div>
+  <!-- ==================== LIGHTBOX MODAL (XEM TRANH PHÓNG TO) ==================== -->
+  <div
+    id="lightboxModal"
+    class="fixed inset-0 z-50 hidden bg-berry-800/80 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative max-w-4xl w-full bg-cream-50 border-2 border-berry-300 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+      <!-- Header Lightbox -->
+      <div class="bg-berry-200 px-5 py-3.5 flex items-center justify-between border-b border-berry-300">
+        <div class="flex items-center gap-3">
+          <div id="lbAvatar" class="w-9 h-9 rounded-xl bg-cream-50 border border-berry-300 overflow-hidden flex items-center justify-center p-0.5 shrink-0"></div>
+          <div>
+            <h3 id="lbAuthor" class="font-display font-bold text-lg text-berry-800 leading-tight"></h3>
+            <p class="text-xs font-bold text-berry-700">Birthday Fanart</p>
+          </div>
+        </div>
+        <button
+          id="closeLightboxBtn"
+          class="w-9 h-9 rounded-full bg-cream-50 hover:bg-berry-500 hover:text-white text-berry-800 font-bold flex items-center justify-center border border-berry-300 transition"
+          aria-label="Đóng xem ảnh"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Khung chứa ảnh -->
+      <div class="flex-1 overflow-auto p-4 sm:p-6 bg-cream-100 flex items-center justify-center">
+        <img
+          id="lbImage"
+          src=""
+          alt="Fanart phóng to"
+          class="max-h-[68vh] w-auto max-w-full rounded-2xl shadow-md border border-berry-200 object-contain"
+        />
+      </div>
+
+      <!-- Lời nhắn đi kèm tranh (nếu có) -->
+      <div id="lbCaptionBox" class="px-6 py-4 bg-cream-50 border-t border-berry-200 text-sm sm:text-base font-semibold text-berry-800"></div>
     </div>
   </div>
 
-  <script src="./data.js"></script>
+  <!-- ==================== MODAL HƯỚNG DẪN CẤU TRÚC THƯ MỤC ==================== -->
+  <div
+    id="helpModal"
+    class="fixed inset-0 z-50 hidden bg-berry-800/75 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="max-w-lg w-full bg-cream-50 border-2 border-berry-300 rounded-3xl overflow-hidden shadow-2xl">
+      <div class="bg-berry-200 px-5 py-3.5 flex items-center justify-between border-b border-berry-300">
+        <h3 class="font-display font-bold text-lg text-berry-800">🎀 Cấu trúc 3 thư mục &amp; Quy tắc đặt tên</h3>
+        <button id="closeHelpBtn" class="w-8 h-8 rounded-full bg-cream-50 text-berry-800 font-bold border border-berry-300">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-sm text-berry-800 leading-relaxed">
+        <p><strong>1. Đặt 3 thư mục đồng cấp với <code>index.html</code>:</strong></p>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+          <li><code>images/</code> — Chứa toàn bộ tranh vẽ mọi định dạng (<code>.png</code>, <code>.jpg</code>, <code>.webp</code>, <code>.gif</code>...).</li>
+          <li><code>messages/</code> — Chứa toàn bộ file lời chúc định dạng <code>.txt</code>.</li>
+          <li><code>icons/</code> — Chứa bộ icon mascot chuẩn bị sẵn; web sẽ tự động xáo trộn chia đều ngẫu nhiên lên từng thẻ bài.</li>
+        </ul>
+        <p><strong>2. Quy tắc đặt tên file bài gửi:</strong> Đặt theo dạng <code>&lt;tên người đăng&gt;_xxxxx.&lt;đuôi&gt;</code> (ví dụ: <code>Meap_01.png</code>, <code>Gura_wish.txt</code>). Web tự lấy phần trước dấu <code>_</code> làm tên tác giả.</p>
+        <p><strong>3. Tự động quét &amp; xuất dữ liệu:</strong> Chạy <code>python build_data.py</code> để cập nhật file <code>data.js</code> tự động.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nạp dữ liệu được sinh ra từ 3 thư mục images/, messages/ và icons/ -->
+  <script src="data.js"></script>
+
+  <!-- ==================== LOGIC XỬ LÝ ==================== -->
   <script>
-    (function () {
-      const rawSubmissions = Array.isArray(window.SUBMISSIONS) ? window.SUBMISSIONS : [];
-      const rawIcons = Array.isArray(window.ICONS) ? window.ICONS : [];
+    /**
+     * Dữ liệu mặc định để trống ([]).
+     * Khi chạy `python build_data.py`, `window.SUBMISSIONS` và `window.ICONS`
+     * trong file `data.js` sẽ được nạp tự động.
+     */
+    const RAW_SUBMISSIONS = Array.isArray(window.SUBMISSIONS) ? window.SUBMISSIONS : [];
+    const ICON_POOL = Array.isArray(window.ICONS) ? window.ICONS : [];
 
-      // Danh sách đường dẫn mp3 ưu tiên kiểm tra theo thứ tự
-      const BGM_CANDIDATES = [
-        "./bgm.mp3",
-        "./music/bgm.mp3",
-        "./audio/bgm.mp3"
-      ];
+    // SVG mặc định xinh xắn khi thư mục icons/ chưa có file nào
+    const DEFAULT_ICON_SVG = `
+      <svg class="w-5 h-5 text-berry-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    `;
 
-      const feedEl = document.getElementById("feed");
-      const btnOnlyImages = document.getElementById("btnOnlyImages");
-      const btnOnlyMessages = document.getElementById("btnOnlyMessages");
-      const btnShuffle = document.getElementById("btnShuffle");
-      const btnBgm = document.getElementById("btnBgm");
-      const bgmLabel = document.getElementById("bgmLabel");
-      const btnTop = document.getElementById("btnTop");
+    let currentList = [];
+    let filterMode = 'all'; // 'all' | 'images' | 'messages'
 
-      const lightbox = document.getElementById("lightbox");
-      const lightboxImg = document.getElementById("lightboxImg");
-      const lightboxCaption = document.getElementById("lightboxCaption");
-      const lightboxClose = document.getElementById("lightboxClose");
+    // Thuật toán Fisher-Yates xáo trộn ngẫu nhiên chuẩn xác
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
 
-      let filterMode = "all";
-      let shuffledItems = [];
-
-      const FALLBACK_ICON_SVG =
-        "data:image/svg+xml;utf8," +
-        encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">' +
-            '<rect width="40" height="40" rx="10" fill="#FFE4EC"/>' +
-            '<circle cx="20" cy="21" r="10" fill="#FF9EBB"/>' +
-            '<circle cx="16.5" cy="19.5" r="1.6" fill="#5A3544"/>' +
-            '<circle cx="23.5" cy="19.5" r="1.6" fill="#5A3544"/>' +
-            '<path d="M17.5 23.5 Q20 26 22.5 23.5" stroke="#5A3544" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-          "</svg>"
-        );
-
-      function shuffleArray(list) {
-        const arr = list.slice();
-        for (let i = arr.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        return arr;
+    /**
+     * Thuật toán chia bài ngẫu nhiên đều (Shuffled Deck/Bag):
+     * Xáo trộn toàn bộ kho `ICON_POOL` thành 1 bộ bài, phát lần lượt cho từng thẻ.
+     * Khi hết bộ bài mới xáo trộn vòng tiếp theo (tránh trùng icon liên tiếp đầu-cuối vòng).
+     */
+    function assignShuffledIcons(items) {
+      if (!ICON_POOL.length) {
+        return items.map((item) => ({ ...item, assignedIcon: null }));
       }
 
-      function buildIconPool(count) {
-        if (!rawIcons.length) {
-          return Array.from({ length: count }, () => FALLBACK_ICON_SVG);
-        }
-        const pool = [];
-        while (pool.length < count) {
-          pool.push(...shuffleArray(rawIcons));
-        }
-        return pool.slice(0, count);
-      }
+      let deck = shuffleArray(ICON_POOL);
+      let deckIndex = 0;
+      let lastPicked = null;
 
-      function regenerateOrder() {
-        const iconPool = buildIconPool(rawSubmissions.length);
-        const paired = rawSubmissions.map((item, idx) => ({
-          ...item,
-          assignedIcon: iconPool[idx] || FALLBACK_ICON_SVG
-        }));
-        shuffledItems = shuffleArray(paired);
-      }
-
-      function updateFilterButtons() {
-        btnOnlyImages.classList.toggle("active", filterMode === "images");
-        btnOnlyMessages.classList.toggle("active", filterMode === "messages");
-      }
-
-      function openLightbox(src, author) {
-        lightboxImg.src = src;
-        lightboxImg.alt = author || "Artwork";
-        lightboxCaption.textContent = author || "";
-        lightbox.classList.add("open");
-      }
-
-      function closeLightbox() {
-        lightbox.classList.remove("open");
-        lightboxImg.src = "";
-      }
-
-      function renderFeed() {
-        updateFilterButtons();
-        const visible = shuffledItems.filter((item) => {
-          if (filterMode === "images") return item.type === "image";
-          if (filterMode === "messages") return item.type === "message";
-          return true;
-        });
-
-        feedEl.innerHTML = "";
-
-        if (!visible.length) {
-          feedEl.innerHTML =
-            '<div class="empty-state">' +
-            "<p>Chưa có mục nào để hiển thị.</p>" +
-            "<p>Bỏ ảnh vào <code>images/</code>, lời chúc <code>.txt</code> vào <code>messages/</code>, icon vào <code>icons/</code> rồi chạy lại <code>build_data.py</code>.</p>" +
-            "</div>";
-          return;
-        }
-
-        const fragment = document.createDocumentFragment();
-
-        visible.forEach((item) => {
-          const card = document.createElement("article");
-          card.className = "card";
-
-          const header = document.createElement("div");
-          header.className = "card-header";
-
-          const avatar = document.createElement("img");
-          avatar.className = "avatar";
-          avatar.src = item.assignedIcon;
-          avatar.alt = item.author || "Icon";
-          avatar.onerror = function () {
-            this.onerror = null;
-            this.src = FALLBACK_ICON_SVG;
-          };
-
-          const author = document.createElement("div");
-          author.className = "author-name";
-          author.textContent = item.author || "Anonymous";
-
-          header.appendChild(avatar);
-          header.appendChild(author);
-          card.appendChild(header);
-
-          const body = document.createElement("div");
-          body.className = "card-body";
-
-          if (item.type === "image") {
-            const img = document.createElement("img");
-            img.className = "artwork-img";
-            img.src = item.src;
-            img.alt = "Artwork by " + (item.author || "Anonymous");
-            img.loading = "lazy";
-            img.addEventListener("click", () => openLightbox(item.src, item.author));
-            body.appendChild(img);
-          } else {
-            const msg = document.createElement("div");
-            msg.className = "message-text";
-            msg.textContent = item.content || "";
-            body.appendChild(msg);
+      return items.map((item) => {
+        if (deckIndex >= deck.length) {
+          deck = shuffleArray(ICON_POOL);
+          // Nếu có từ 2 icon trở lên, tránh lặp ngay icon cuối của vòng trước
+          if (deck.length > 1 && deck[0] === lastPicked) {
+            const swapIdx = 1 + Math.floor(Math.random() * (deck.length - 1));
+            [deck[0], deck[swapIdx]] = [deck[swapIdx], deck[0]];
           }
-
-          card.appendChild(body);
-          fragment.appendChild(card);
-        });
-
-        feedEl.appendChild(fragment);
-      }
-
-      // Quản lý BGM: mặc định bật, ưu tiên tìm file .mp3 tồn tại
-      let isPlaying = false;
-      let userMuted = false;
-      let mp3Audio = null;
-      let resolvedMp3Url = null;
-      let audioCtx = null;
-      let bgmTimer = null;
-      const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33];
-      let noteIdx = 0;
-
-      function setBgmUi(playing) {
-        isPlaying = playing;
-        btnBgm.classList.toggle("playing", playing);
-        btnBgm.setAttribute("aria-pressed", String(playing));
-        bgmLabel.textContent = playing ? "BGM: On" : "BGM: Off";
-      }
-
-      function checkMp3Exists(url) {
-        return new Promise((resolve) => {
-          fetch(url, { method: "HEAD" })
-            .then((res) => resolve(res.ok))
-            .catch(() => resolve(false));
-        });
-      }
-
-      async function findFirstMp3() {
-        for (const candidate of BGM_CANDIDATES) {
-          if (await checkMp3Exists(candidate)) {
-            return candidate;
-          }
+          deckIndex = 0;
         }
-        return null;
+
+        const chosenIcon = deck[deckIndex++];
+        lastPicked = chosenIcon;
+        return { ...item, assignedIcon: chosenIcon };
+      });
+    }
+
+    // Tạo HTML hiển thị icon mascot (hoặc SVG mặc định nếu không có/lỗi ảnh)
+    function renderAvatarContent(iconPath) {
+      if (!iconPath) return DEFAULT_ICON_SVG;
+      const safeSrc = escapeHtml(iconPath);
+      return `<img src="${safeSrc}" alt="Mascot icon" loading="lazy" class="w-full h-full object-contain rounded-[10px]" onerror="this.parentElement.innerHTML=\`${DEFAULT_ICON_SVG.replace(/"/g, '&quot;')}\`" />`;
+    }
+
+    // ==================== RENDER GIAO DIỆN THẺ ====================
+    const cardsGrid = document.getElementById('cardsGrid');
+    const emptyState = document.getElementById('emptyState');
+    const emptyTitle = document.getElementById('emptyTitle');
+    const emptyDesc = document.getElementById('emptyDesc');
+    const emptyResetBtn = document.getElementById('emptyResetBtn');
+    const counterLabel = document.getElementById('counterLabel');
+
+    function renderCards() {
+      const filtered = currentList.filter((item) => {
+        const hasImage = Boolean(item.image);
+        if (filterMode === 'images' && !hasImage) return false;
+        if (filterMode === 'messages' && hasImage) return false;
+        return true;
+      });
+
+      counterLabel.textContent = `Đang hiển thị ${filtered.length} / ${currentList.length} bài gửi`;
+
+      if (filtered.length === 0) {
+        cardsGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+
+        if (currentList.length === 0) {
+          emptyTitle.textContent = 'Chưa có dữ liệu ảnh & lời chúc!';
+          emptyDesc.innerHTML =
+            'Hãy đặt file vào 3 thư mục đồng cấp <code>images/</code>, <code>messages/</code> và <code>icons/</code> (tên file dạng <code>&lt;tên người đăng&gt;_xxxxx.&lt;đuôi&gt;</code>), sau đó chạy <code>python build_data.py</code>.';
+          emptyResetBtn.classList.add('hidden');
+        } else {
+          emptyTitle.textContent = 'Không có bài gửi nào trong mục lọc này!';
+          emptyDesc.textContent = 'Tắt bộ lọc để xem toàn bộ tranh vẽ và lời chúc nhé.';
+          emptyResetBtn.classList.remove('hidden');
+        }
+        return;
       }
 
-      function playSynthLoop() {
+      emptyState.classList.add('hidden');
+      cardsGrid.innerHTML = filtered
+        .map((item, idx) => {
+          const delay = Math.min(idx * 40, 400);
+          const hasImage = Boolean(item.image);
+
+          return `
+            <article
+              style="animation-delay: ${delay}ms"
+              class="masonry-item bg-cream-50 border-2 border-berry-300/85 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:border-berry-400 transition-all duration-200"
+            >
+              <!-- Card Header -->
+              <div class="bg-berry-200/90 px-4 py-3 flex items-center justify-between border-b border-berry-300/75">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-cream-50 border border-berry-300 overflow-hidden flex items-center justify-center p-0.5 shrink-0 shadow-xs">
+                    ${renderAvatarContent(item.assignedIcon)}
+                  </div>
+                  <h2 class="font-display font-bold text-base sm:text-lg text-berry-800 truncate">
+                    ${escapeHtml(item.name)}
+                  </h2>
+                </div>
+
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-wide shrink-0 ${
+                  hasImage
+                    ? 'bg-berry-500 text-white'
+                    : 'bg-cream-50 text-berry-700 border border-berry-300'
+                }">
+                  ${hasImage ? 'ARTWORK' : 'MESSAGE'}
+                </span>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-4 sm:p-5">
+                ${
+                  hasImage
+                    ? `
+                      <div
+                        onclick="openLightbox(${item.id})"
+                        class="group relative cursor-zoom-in rounded-xl overflow-hidden border border-berry-200 bg-cream-100"
+                      >
+                        <img
+                          src="${escapeHtml(item.image)}"
+                          alt="Fanart của ${escapeHtml(item.name)}"
+                          loading="lazy"
+                          class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                        />
+                        <div class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-berry-800/80 text-cream-50 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
+                          🔍 Phóng to
+                        </div>
+                      </div>
+                      ${
+                        item.message
+                          ? `<p class="mt-3 text-xs sm:text-sm font-semibold text-berry-700/95 leading-relaxed whitespace-pre-line">${escapeHtml(item.message)}</p>`
+                          : ''
+                      }
+                    `
+                    : `
+                      <p class="text-sm sm:text-[15px] font-semibold text-berry-800 leading-relaxed whitespace-pre-line">
+                        ${escapeHtml(item.message)}
+                      </p>
+                    `
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // ==================== LIGHTBOX & MODAL ====================
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lbAvatar = document.getElementById('lbAvatar');
+    const lbAuthor = document.getElementById('lbAuthor');
+    const lbImage = document.getElementById('lbImage');
+    const lbCaptionBox = document.getElementById('lbCaptionBox');
+
+    window.openLightbox = function (id) {
+      const item = currentList.find((x) => x.id === id);
+      if (!item || !item.image) return;
+      lbAvatar.innerHTML = renderAvatarContent(item.assignedIcon);
+      lbAuthor.textContent = item.name;
+      lbImage.src = item.image;
+      if (item.message) {
+        lbCaptionBox.textContent = item.message;
+        lbCaptionBox.classList.remove('hidden');
+      } else {
+        lbCaptionBox.classList.add('hidden');
+      }
+      lightboxModal.classList.remove('hidden');
+    };
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lbImage.src = '';
+    }
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    const helpModal = document.getElementById('helpModal');
+    document.getElementById('helpBtn').addEventListener('click', () => helpModal.classList.remove('hidden'));
+    document.getElementById('closeHelpBtn').addEventListener('click', () => helpModal.classList.add('hidden'));
+    helpModal.addEventListener('click', (e) => {
+      if (e.target === helpModal) helpModal.classList.add('hidden');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        helpModal.classList.add('hidden');
+      }
+    });
+
+    // ==================== BỘ LỌC & SHUFFLE ====================
+    const onlyImagesToggle = document.getElementById('onlyImagesToggle');
+    const onlyMessagesToggle = document.getElementById('onlyMessagesToggle');
+
+    onlyImagesToggle.addEventListener('change', () => {
+      if (onlyImagesToggle.checked) {
+        onlyMessagesToggle.checked = false;
+        filterMode = 'images';
+      } else {
+        filterMode = 'all';
+      }
+      renderCards();
+    });
+
+    onlyMessagesToggle.addEventListener('change', () => {
+      if (onlyMessagesToggle.checked) {
+        onlyImagesToggle.checked = false;
+        filterMode = 'messages';
+      } else {
+        filterMode = 'all';
+      }
+      renderCards();
+    });
+
+    function shuffleCardsAndIcons() {
+      const shuffledCards = shuffleArray(RAW_SUBMISSIONS);
+      currentList = assignShuffledIcons(shuffledCards);
+    }
+
+    function resetAllFilters() {
+      onlyImagesToggle.checked = false;
+      onlyMessagesToggle.checked = false;
+      filterMode = 'all';
+      shuffleCardsAndIcons();
+      renderCards();
+    }
+
+    emptyResetBtn.addEventListener('click', resetAllFilters);
+
+    document.getElementById('shuffleBtn').addEventListener('click', () => {
+      shuffleCardsAndIcons();
+      renderCards();
+      showToast('Đã đảo ngẫu nhiên bài gửi & chia lại icon ✨');
+    });
+
+    // ==================== NÚT CUỘN LÊN ĐẦU TRANG ====================
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 280) {
+        scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+      } else {
+        scrollTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+      }
+    });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ==================== NHẠC NỀN BẬT / TẮT (FLOATING BUTTON GÓC TRÁI) ====================
+    let audioCtx = null;
+    let masterGain = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+    let noteIndex = 0;
+
+    const MELODY_NOTES = [
+      [261.63, 0.35], [261.63, 0.35], [293.66, 0.7], [261.63, 0.7], [349.23, 0.7], [329.63, 1.3],
+      [261.63, 0.35], [261.63, 0.35], [293.66, 0.7], [261.63, 0.7], [392.00, 0.7], [349.23, 1.3],
+      [261.63, 0.35], [261.63, 0.35], [523.25, 0.7], [440.00, 0.7], [349.23, 0.7], [329.63, 0.7], [293.66, 1.2],
+      [466.16, 0.35], [466.16, 0.35], [440.00, 0.7], [349.23, 0.7], [392.00, 0.7], [349.23, 1.4],
+    ];
+
+    const bgmFloatingBtn = document.getElementById('bgmFloatingBtn');
+    const iconBgmOff = document.getElementById('iconBgmOff');
+    const iconBgmOn = document.getElementById('iconBgmOn');
+    const bgmBtnLabel = document.getElementById('bgmBtnLabel');
+
+    function playMusicBoxNote(freq, dur) {
+      if (!audioCtx || !isPlaying) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.22, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 1.15);
+
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + dur * 1.2);
+    }
+
+    function scheduleNextNote() {
+      if (!isPlaying) return;
+      const [freq, beats] = MELODY_NOTES[noteIndex % MELODY_NOTES.length];
+      const durMs = beats * 520;
+      playMusicBoxNote(freq, beats * 0.52);
+      noteIndex++;
+      melodyTimer = setTimeout(scheduleNextNote, durMs);
+    }
+
+    function toggleBgm() {
+      if (!isPlaying) {
         if (!audioCtx) {
           const AudioContext = window.AudioContext || window.webkitAudioContext;
           audioCtx = new AudioContext();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.65;
+          masterGain.connect(audioCtx.destination);
         }
-        if (audioCtx.state === "suspended") {
+        if (audioCtx.state === 'suspended') {
           audioCtx.resume();
         }
-        if (bgmTimer) {
-          clearInterval(bgmTimer);
-        }
-        const triggerNote = () => {
-          if (!isPlaying || !audioCtx) return;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = notes[noteIdx % notes.length];
-          noteIdx++;
-          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.025, audioCtx.currentTime + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.46);
-        };
-        triggerNote();
-        bgmTimer = setInterval(triggerNote, 600);
+        isPlaying = true;
+        iconBgmOff.classList.add('hidden');
+        iconBgmOn.classList.remove('hidden');
+        bgmBtnLabel.textContent = 'BGM: On';
+        bgmFloatingBtn.classList.add('bg-berry-200');
+        scheduleNextNote();
+      } else {
+        isPlaying = false;
+        clearTimeout(melodyTimer);
+        iconBgmOff.classList.remove('hidden');
+        iconBgmOn.classList.add('hidden');
+        bgmBtnLabel.textContent = 'BGM: Off';
+        bgmFloatingBtn.classList.remove('bg-berry-200');
       }
+    }
 
-      function stopSynthLoop() {
-        if (bgmTimer) {
-          clearInterval(bgmTimer);
-          bgmTimer = null;
-        }
+    bgmFloatingBtn.addEventListener('click', toggleBgm);
+
+    // Thông báo nhỏ (Toast)
+    function showToast(msg) {
+      let toast = document.getElementById('toastBox');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toastBox';
+        toast.className =
+          'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-berry-800 text-cream-50 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-lg transition-opacity duration-300';
+        document.body.appendChild(toast);
       }
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 2200);
+    }
 
-      async function startBgm(fromUserGesture) {
-        if (userMuted && !fromUserGesture) return false;
-        userMuted = false;
-
-        if (resolvedMp3Url === null) {
-          resolvedMp3Url = await findFirstMp3();
-        }
-
-        if (resolvedMp3Url) {
-          if (!mp3Audio) {
-            mp3Audio = new Audio(resolvedMp3Url);
-            mp3Audio.loop = true;
-            mp3Audio.volume = 0.65;
-          }
-          try {
-            await mp3Audio.play();
-            stopSynthLoop();
-            setBgmUi(true);
-            return true;
-          } catch (err) {
-            setBgmUi(false);
-            return false;
-          }
-        }
-
-        // Nếu không tìm thấy file .mp3 nào thì dùng giai điệu dự phòng
-        try {
-          setBgmUi(true);
-          playSynthLoop();
-          return true;
-        } catch (err) {
-          setBgmUi(false);
-          return false;
-        }
-      }
-
-      function stopBgm(byUser) {
-        if (byUser) userMuted = true;
-        if (mp3Audio) {
-          mp3Audio.pause();
-        }
-        stopSynthLoop();
-        setBgmUi(false);
-      }
-
-      btnBgm.addEventListener("click", async (e) => {
-        e.stopPropagation();
-        if (isPlaying) {
-          stopBgm(true);
-        } else {
-          await startBgm(true);
-        }
-      });
-
-      // Tự động bật khi người dùng chạm/click lần đầu nếu trình duyệt chặn autoplay ban đầu
-      const unlockAudioOnce = async () => {
-        if (!isPlaying && !userMuted) {
-          const ok = await startBgm(true);
-          if (ok) {
-            window.removeEventListener("pointerdown", unlockAudioOnce);
-            window.removeEventListener("keydown", unlockAudioOnce);
-          }
-        }
-      };
-      window.addEventListener("pointerdown", unlockAudioOnce, { passive: true });
-      window.addEventListener("keydown", unlockAudioOnce, { passive: true });
-
-      btnOnlyImages.addEventListener("click", () => {
-        filterMode = filterMode === "images" ? "all" : "images";
-        renderFeed();
-      });
-
-      btnOnlyMessages.addEventListener("click", () => {
-        filterMode = filterMode === "messages" ? "all" : "messages";
-        renderFeed();
-      });
-
-      btnShuffle.addEventListener("click", () => {
-        regenerateOrder();
-        renderFeed();
-      });
-
-      btnTop.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-
-      lightboxClose.addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeLightbox();
-      });
-
-      regenerateOrder();
-      renderFeed();
-      startBgm(false);
-    })();
+    // ==================== KHỞI TẠO KHI LOAD TRANG ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      shuffleCardsAndIcons();
+      renderCards();
+    });
   </script>
 </body>
 </html>
