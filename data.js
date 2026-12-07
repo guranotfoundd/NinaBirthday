@@ -1,20 +1,27 @@
-// File tự động sinh bởi build_data.py - Không cần sửa tay nếu dùng script
+// File tự động sinh bởi build_data.py
 window.SUBMISSIONS = [
   {
     "id": 1,
+    "type": "image",
     "name": "Nina",
     "image": "images/Nina_1.png",
+    "video": null,
+    "sound": null,
     "message": ""
   },
   {
     "id": 2,
+    "type": "message",
     "name": "Gura",
     "image": null,
+    "video": null,
+    "sound": null,
     "message": "hehe"
   }
 ];
 window.ICONS = [
   "icons/CattoDeadline.png",
+  "icons/NinBulgingEyes.png",
   "icons/NinaBan.png",
   "icons/NinaBanTumLum.png",
   "icons/NinaCamera.png",
@@ -52,22 +59,21 @@ window.ICONS = [
   "icons/NinaPoint.png",
   "icons/NinaPout.png",
   "icons/NinaPray.png",
-  "icons/NinaScare.png",
   "icons/NinaSEGG.png",
+  "icons/NinaScare.png",
   "icons/NinaShy.png",
   "icons/NinaSimp.png",
   "icons/NinaSkillIssue.png",
   "icons/NinaSleep.png",
   "icons/NinaSmug.png",
   "icons/NinaSneaky.png",
-  "icons/NinaStare.png",
   "icons/NinaStarEyes.png",
+  "icons/NinaStare.png",
   "icons/NinaSunglasses.png",
   "icons/NinaTea.png",
   "icons/NinaUnoReverse.png",
   "icons/NinaUrgh.png",
-  "icons/NinaWoah.png",
   "icons/NinaWTH.png",
-  "icons/NinaYawn.png",
-  "icons/NinBulgingEyes.png"
+  "icons/NinaWoah.png",
+  "icons/NinaYawn.png"
 ];
