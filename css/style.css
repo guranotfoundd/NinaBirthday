@@ -1,76 +1,140 @@
+/* Custom Cursor toàn trang */
 html, body {
 cursor: url('cursors.png') 0 0, auto;
 }
 
-a,
-button,
-[role="button"],
-.toggle-btn,
-.btn-soft,
-.bgm-btn,
-.top-btn {
-  cursor: url('cursors.png') 6 2, pointer;
+a, button, label, [role="button"], .filter-chip {
+cursor: url('cursors.png') 6 2, pointer;
 }
 
-/* Nền chấm bi kem hồng nhẹ nhàng */
+.message-text {
+cursor: url('cursors.png') 8 12, text;
+}
+
+.artwork-zoom-trigger {
+cursor: url('cursors.png') 12 12, zoom-in;
+}
+
+#lbImage {
+cursor: url('cursors.png') 12 12, zoom-out;
+}
+
+/* Nền chấm bi kem hồng */
 body {
+min-height: 100vh;
 background-color: #FFF6F8;
-background-image: radial-gradient(#FFB5CA 0.8px, transparent 0.8px);
-background-size: 24px 24px;
-color: #5A3544;
-scroll-behavior: smooth;
+background-image:
+radial-gradient(rgba(244, 143, 177, 0.25) 1.6px, transparent 1.6px),
+linear-gradient(180deg, #FFF6F8 0%, #FFEBEF 100%);
+background-size: 22px 22px, 100% 100%;
 }
 
-/* Chữ tiêu đề viền nổi kiểu otako.fans */
+/* Chữ tiêu đề viền nổi */
 .title-stroke {
-color: #FFFFFF;
+color: #E06388;
 text-shadow:
--2px -2px 0 #E06388,
-2px -2px 0 #E06388,
--2px  2px 0 #E06388,
-2px  2px 0 #E06388,
-0px  4px 12px rgba(224, 99, 136, 0.35);
+0 3px 0 #FFD6E2,
+0 6px 16px rgba(224, 99, 136, 0.22);
 }
 
-/* Lưới Masonry 2 cột chuẩn responsive */
-.masonry-grid {
-column-count: 1;
-column-gap: 1.5rem;
+/* Nút lọc */
+.filter-chip {
+background-color: #FFF6F8;
+border-color: #FFB5CA;
+color: #7B4B5E;
 }
-@media (min-width: 768px) {
+
+.filter-chip:hover {
+border-color: #E06388;
+}
+
+.filter-chip.active {
+background-color: #FF4D79;
+border-color: #FF4D79;
+color: #FFFFFF;
+}
+
+/* Lưới Masonry 2 cột (chừa khoảng thoáng cho Mascot nhô góc trên trái) */
 .masonry-grid {
 column-count: 2;
+column-gap: 26px;
+padding-left: 16px;
+padding-top: 14px;
+}
+
+@media (max-width: 768px) {
+.masonry-grid {
+column-count: 1;
+padding-left: 14px;
 }
 }
 
-.masonry-item {
+/* === THẺ BÀI GỬI THEO BẢN VẼ PHÁC THẢO === */
+.sketch-card {
+position: relative;
 break-inside: avoid;
-margin-bottom: 1.5rem;
-animation: fadeUp 0.45s ease both;
+display: inline-block;
+width: 100%;
+margin-top: 14px;
+margin-bottom: 24px;
+background-color: #FFE8EF;
+border: 2.5px solid #FF4D79;
+border-radius: 16px;
+padding: 12px 14px 14px;
+box-shadow: 0 8px 20px rgba(224, 99, 136, 0.14);
+overflow: visible;
+transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-@keyframes fadeUp {
-from {
-opacity: 0;
-transform: translateY(14px);
-}
-to {
-opacity: 1;
-transform: translateY(0);
-}
+.sketch-card:hover {
+transform: translateY(-2px);
+box-shadow: 0 12px 26px rgba(224, 99, 136, 0.2);
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-width: 8px;
+/* Mascot / Icon nhô ra góc trên bên trái */
+.sketch-mascot {
+position: absolute;
+top: -22px;
+left: -18px;
+width: 54px;
+height: 54px;
+border-radius: 14px;
+background-color: #FFF6F8;
+border: 2.5px solid #FF4D79;
+padding: 3px;
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 4px 10px rgba(255, 77, 121, 0.22);
+transform: rotate(-8deg);
+z-index: 5;
+pointer-events: none;
 }
-::-webkit-scrollbar-track {
-background: #FFF6F8;
+
+/* Hàng @Tên phía trên khung lồng */
+.sketch-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+padding-left: 34px;
+margin-bottom: 10px;
+min-height: 28px;
 }
-::-webkit-scrollbar-thumb {
-background: #FFB5CA;
-border-radius: 999px;
+
+.sketch-author {
+font-family: 'Fredoka', 'Nunito', sans-serif;
+font-weight: 700;
+font-size: 1.15rem;
+color: #E04874;
+word-break: break-word;
 }
-::-webkit-scrollbar-thumb:hover {
-background: #F48FB1;
+
+/* Khung viền hồng nhạt lồng bên trong */
+.sketch-inner-box {
+background-color: #FFF9FB;
+border: 2px solid #FFA8C2;
+border-radius: 12px;
+padding: 12px;
+overflow: hidden;
 }
