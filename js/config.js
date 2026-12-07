@@ -4,6 +4,7 @@ window.SITE_CONFIG = {
   subCaption: '🎀 Happy Birthday! Fan Artworks & Wishes Collection 🎀',
   footerText: 'Made with 🩷 & 🍰 for Birthday Celebration',
   showAtPrefix: true, // Tự động thêm @ trước tên người gửi (ví dụ: @NinaFan)
+  defaultIcon: 'icons/default.png', // File icon chỉ định khi không có <tên file icon> hoặc không tìm thấy trong icons/
 
   labels: {
     infoBtn: 'INFO',

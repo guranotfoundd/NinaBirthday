@@ -48,33 +48,41 @@
     return copy;
   }
 
-  function assignShuffledIcons(items) {
-    if (!ICON_POOL.length) {
-      return items.map((item) => ({ ...item, resolvedType: detectItemType(item), assignedIcon: null }));
+  // Tạo bảng tra cứu tên file icon (không đuôi, chữ thường) -> đường dẫn trong icons/
+  const iconLookup = new Map();
+  ICON_POOL.forEach((iconPath) => {
+    const cleanFile = String(iconPath).split('/').pop().split('?')[0];
+    const baseName = cleanFile.replace(/\.[^.]+$/, '').toLowerCase();
+    if (baseName && !iconLookup.has(baseName)) {
+      iconLookup.set(baseName, iconPath);
+    }
+  });
+
+  function resolveIconForItem(item) {
+    const fallbackIcon = siteCfg.defaultIcon || null;
+    const rawPath = item.file || item.image || item.video || item.sound || item.audio || '';
+    const fileName = String(rawPath).split('/').pop().split('?')[0];
+    const stem = fileName.replace(/\.[^.]+$/, '');
+
+    // Cấu trúc: <tên người dùng>_<tên file icon>_blablabla
+    const parts = stem.split('_');
+    if (parts.length >= 3) {
+      const iconKey = parts[1].trim().toLowerCase();
+      if (iconKey && iconLookup.has(iconKey)) {
+        return iconLookup.get(iconKey);
+      }
     }
 
-    let deck = shuffleArray(ICON_POOL);
-    let deckIndex = 0;
-    let lastPicked = null;
+    // Nếu chỉ có <tên người dùng> hoặc <tên file icon> không có trong folder icons/
+    return fallbackIcon;
+  }
 
-    return items.map((item) => {
-      if (deckIndex >= deck.length) {
-        deck = shuffleArray(ICON_POOL);
-        if (deck.length > 1 && deck[0] === lastPicked) {
-          const swapIdx = 1 + Math.floor(Math.random() * (deck.length - 1));
-          [deck[0], deck[swapIdx]] = [deck[swapIdx], deck[0]];
-        }
-        deckIndex = 0;
-      }
-
-      const chosenIcon = deck[deckIndex++];
-      lastPicked = chosenIcon;
-      return {
-        ...item,
-        resolvedType: detectItemType(item),
-        assignedIcon: chosenIcon,
-      };
-    });
+  function assignIconsByCondition(items) {
+    return items.map((item) => ({
+      ...item,
+      resolvedType: detectItemType(item),
+      assignedIcon: resolveIconForItem(item),
+    }));
   }
 
   function escapeHtml(str) {
@@ -308,7 +316,7 @@
 
   function shuffleCardsAndIcons() {
     const shuffledCards = shuffleArray(RAW_SUBMISSIONS);
-    currentList = assignShuffledIcons(shuffledCards);
+    currentList = assignIconsByCondition(shuffledCards);
   }
 
   emptyResetBtn.addEventListener('click', () => {

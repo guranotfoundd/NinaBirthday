@@ -1,43 +1,75 @@
-/* Custom Cursor toàn trang */
-html, body {
-cursor: url('cursors.png') 0 0, auto;
+:root {
+--bg-cream: #FFF6F8;
+--bg-cream-2: #FFEBEF;
+--dot-pink: rgba(244, 143, 177, 0.25);
+--pink-outer-border: #FF4D79;
+--pink-inner-border: #FFA8C2;
+--pink-card: #FFE8EF;
+--pink-inner-bg: #FFF9FB;
+--pink-header: #FFD0DE;
+--pink-accent: #F48FB1;
+--pink-deep: #E06388;
+--text-main: #5A3544;
+--text-muted: #7B4B5E;
+--shadow-soft: 0 8px 20px rgba(224, 99, 136, 0.14);
 }
 
-a, button, label, [role="button"], .filter-chip {
-cursor: url('cursors.png') 6 2, pointer;
+{
+box-sizing: border-box;
 }
 
-.message-text {
-cursor: url('cursors.png') 8 12, text;
+html,
+body {
+cursor: url('../normal.png') 0 0, auto;
 }
 
-.artwork-zoom-trigger {
-cursor: url('cursors.png') 12 12, zoom-in;
-}
-
-#lbImage {
-cursor: url('cursors.png') 12 12, zoom-out;
-}
-
-/* Nền chấm bi kem hồng */
 body {
 min-height: 100vh;
-background-color: #FFF6F8;
+background-color: var(--bg-cream);
 background-image:
-radial-gradient(rgba(244, 143, 177, 0.25) 1.6px, transparent 1.6px),
-linear-gradient(180deg, #FFF6F8 0%, #FFEBEF 100%);
+radial-gradient(var(--dot-pink) 1.6px, transparent 1.6px),
+linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-cream-2) 100%);
 background-size: 22px 22px, 100% 100%;
+color: var(--text-main);
 }
 
 /* Chữ tiêu đề viền nổi */
 .title-stroke {
-color: #E06388;
-text-shadow:
-0 3px 0 #FFD6E2,
-0 6px 16px rgba(224, 99, 136, 0.22);
+color: #FF5C8A;
+-webkit-text-stroke: 2px #FFFFFF;
+paint-order: stroke fill;
+text-shadow: 0 4px 0 #FFB5CA, 0 8px 18px rgba(224, 99, 136, 0.28);
 }
 
-/* Nút lọc */
+/* Con trỏ chuột tùy chỉnh theo trạng thái */
+a,
+button,
+[role="button"],
+.filter-chip,
+#shuffleBtn,
+#helpBtn,
+#bgmFloatingBtn,
+#scrollTopBtn,
+#closeLightboxBtn,
+#closeHelpBtn,
+#emptyResetBtn {
+cursor: url('../pointer.png') 6 2, pointer;
+}
+
+.message-text {
+cursor: url('../text.png') 8 12, text;
+}
+
+.artwork-zoom-trigger,
+.artwork-zoom-trigger img {
+cursor: url('../zoom-in.png') 12 12, zoom-in;
+}
+
+#lbImage {
+cursor: url('../zoom-out.png') 12 12, zoom-out;
+}
+
+/* Nút lọc trên thanh công cụ */
 .filter-chip {
 background-color: #FFF6F8;
 border-color: #FFB5CA;
@@ -45,70 +77,81 @@ color: #7B4B5E;
 }
 
 .filter-chip:hover {
-border-color: #E06388;
+border-color: #FF4D79;
+color: #5A3544;
 }
 
 .filter-chip.active {
 background-color: #FF4D79;
 border-color: #FF4D79;
 color: #FFFFFF;
+box-shadow: 0 3px 10px rgba(255, 77, 121, 0.25);
 }
 
-/* Lưới Masonry 2 cột (chừa khoảng thoáng cho Mascot nhô góc trên trái) */
+/* Lưới Masonry 2 cột (chừa lề trái/trên cho mascot nhô ra ngoài góc thẻ) */
 .masonry-grid {
 column-count: 2;
-column-gap: 26px;
-padding-left: 16px;
-padding-top: 14px;
+column-gap: 28px;
+padding-left: 18px;
+padding-top: 16px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 740px) {
 .masonry-grid {
 column-count: 1;
 padding-left: 14px;
 }
 }
 
-/* === THẺ BÀI GỬI THEO BẢN VẼ PHÁC THẢO === */
+/* === THẺ 2 KHUNG LỒNG NHAU THEO BẢN VẼ PHÁC THẢO === */
 .sketch-card {
 position: relative;
 break-inside: avoid;
 display: inline-block;
 width: 100%;
-margin-top: 14px;
-margin-bottom: 24px;
-background-color: #FFE8EF;
-border: 2.5px solid #FF4D79;
+margin-top: 16px;
+margin-bottom: 26px;
+background-color: var(--pink-card);
+border: 2.5px solid var(--pink-outer-border);
 border-radius: 16px;
 padding: 12px 14px 14px;
-box-shadow: 0 8px 20px rgba(224, 99, 136, 0.14);
+box-shadow: var(--shadow-soft);
 overflow: visible;
-transition: transform 0.18s ease, box-shadow 0.18s ease;
+transition: transform 0.16s ease;
 }
 
 .sketch-card:hover {
 transform: translateY(-2px);
-box-shadow: 0 12px 26px rgba(224, 99, 136, 0.2);
 }
 
-/* Mascot / Icon nhô ra góc trên bên trái */
+/* Mascot / Icon nhô ra góc trên bên trái (không viền, không nền, khóa cứng kích thước) */
 .sketch-mascot {
 position: absolute;
-top: -22px;
-left: -18px;
-width: 54px;
-height: 54px;
-border-radius: 14px;
-background-color: #FFF6F8;
-border: 2.5px solid #FF4D79;
-padding: 3px;
+top: -24px;
+left: -20px;
+width: 58px;
+height: 58px;
+max-width: 58px;
+max-height: 58px;
+background: transparent;
+border: none;
+padding: 0;
 display: flex;
 align-items: center;
 justify-content: center;
-box-shadow: 0 4px 10px rgba(255, 77, 121, 0.22);
+filter: drop-shadow(0 4px 8px rgba(255, 77, 121, 0.28));
 transform: rotate(-8deg);
 z-index: 5;
 pointer-events: none;
+}
+
+.sketch-mascot img {
+width: 100%;
+height: 100%;
+max-width: 58px;
+max-height: 58px;
+object-fit: contain;
+display: block;
 }
 
 /* Hàng @Tên phía trên khung lồng */
@@ -117,23 +160,25 @@ display: flex;
 align-items: center;
 justify-content: space-between;
 gap: 8px;
-padding-left: 34px;
+padding-left: 36px;
 margin-bottom: 10px;
 min-height: 28px;
 }
 
 .sketch-author {
 font-family: 'Fredoka', 'Nunito', sans-serif;
-font-weight: 700;
 font-size: 1.15rem;
+font-weight: 700;
 color: #E04874;
+letter-spacing: 0.3px;
 word-break: break-word;
+margin: 0;
 }
 
-/* Khung viền hồng nhạt lồng bên trong */
+/* Khung chữ nhật viền hồng nhạt lồng bên trong */
 .sketch-inner-box {
-background-color: #FFF9FB;
-border: 2px solid #FFA8C2;
+background-color: var(--pink-inner-bg);
+border: 2px solid var(--pink-inner-border);
 border-radius: 12px;
 padding: 12px;
 overflow: hidden;
